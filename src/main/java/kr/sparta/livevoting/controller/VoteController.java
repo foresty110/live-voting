@@ -1,14 +1,14 @@
 package kr.sparta.livevoting.controller;
 
+import kr.sparta.livevoting.dto.VoteCreateRequest;
+import kr.sparta.livevoting.dto.VoteCreateResponse;
 import kr.sparta.livevoting.dto.VoteGetOneResponse;
 import kr.sparta.livevoting.service.VoteService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -30,4 +30,12 @@ public class VoteController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping
+    // POST 요청만 받도록 세팅된 어노테이션
+    public ResponseEntity<VoteCreateResponse> createVote(@RequestBody VoteCreateRequest request){
+        VoteCreateResponse response = voteService.createVote(request);
+        System.out.println("create vote id: "+ response.getId());
+        return ResponseEntity.status(HttpStatus.CREATED) // 201 Created
+                            .body(response);
+    }
 }

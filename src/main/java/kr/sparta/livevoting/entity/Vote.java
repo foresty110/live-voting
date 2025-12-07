@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Getter
@@ -25,11 +27,28 @@ public class Vote {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String title;
-    private String status;
+
+    private String status = "OPEN";
+
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    private LocalDateTime closedAt = null;
+
+    private int totalVotes = 0;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @OneToMany
+    @JoinColumn(name = "candidate_id")
+    List<Candidate> candidates = new ArrayList<>();
+
+    public Vote(String title,User user) {
+        this.title = title;
+        this.user = user;
+    }
 }
