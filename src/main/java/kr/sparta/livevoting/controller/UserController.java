@@ -1,6 +1,6 @@
 package kr.sparta.livevoting.controller;
 
-import kr.sparta.livevoting.dto.UserResponseDto;
+import kr.sparta.livevoting.dto.UserGetAllResponse;
 import kr.sparta.livevoting.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -38,8 +38,8 @@ public class UserController {
     @GetMapping
     // GET 요청만 받도록 세팅된 어노테이션
     // @GetMapping = @RequestMapping(method = RequestMethod.GET)
-    public ResponseEntity<List<UserResponseDto>> getUsers() {
-        List<UserResponseDto> users = userService.getUsers();
+    public ResponseEntity<List<UserGetAllResponse>> getUsers() {
+        List<UserGetAllResponse> users = userService.getUsers();
         return ResponseEntity.ok(users);
     }
 }

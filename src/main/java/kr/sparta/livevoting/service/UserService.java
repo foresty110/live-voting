@@ -1,7 +1,7 @@
 package kr.sparta.livevoting.service;
 
 import jakarta.transaction.Transactional;
-import kr.sparta.livevoting.dto.UserResponseDto;
+import kr.sparta.livevoting.dto.UserGetAllResponse;
 import kr.sparta.livevoting.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,9 +16,9 @@ public class UserService {
     private final UserRepository userRepository;
 
     @Transactional
-    public List<UserResponseDto> getUsers() {
+    public List<UserGetAllResponse> getUsers() {
         return userRepository.findAll().stream()
-                .map(UserResponseDto::from)
+                .map(UserGetAllResponse::from)
                 .collect(Collectors.toList());
     }
 }

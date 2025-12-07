@@ -8,6 +8,8 @@ spring:
   jpa:
     # 실행되는 SQL 쿼리를 로그에 표시할지 여부 설정
     show-sql: true
+    hibernate:
+      ddl-auto: update
 
   # 데이터베이스 연결 정보 설정
   datasource:
