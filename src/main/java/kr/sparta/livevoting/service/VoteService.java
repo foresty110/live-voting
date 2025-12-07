@@ -25,7 +25,6 @@ public class VoteService {
     private final UserRepository userRepository;
     private final VoteRepository voteRepository;
     private final CandidateRepository candidateRepository;
-    private final ResourceLoader resourceLoader;
 
     public List<VoteGetOneResponse> getAllVotes() {
 
@@ -33,17 +32,7 @@ public class VoteService {
 
         List<VoteGetOneResponse> responses = new ArrayList<>();
         for(Vote vote : votes) {
-            VoteGetOneResponse response = VoteGetOneResponse.builder()
-                    .id(vote.getId())
-                    .title(vote.getTitle())
-                    .author(vote.getUser().getId().toString())
-                    .candidates(vote.getCandidates().stream().map(CandidateGetOneResponse::from).toList())
-                    .createdAt(vote.getCreatedAt())
-                    .closedAt(vote.getClosedAt())
-                    .totalVotes(vote.getTotalVotes())
-                    .status(vote.getStatus())
-                    .authorId(vote.getUser().getLoginId())
-                    .build();
+            VoteGetOneResponse response = new VoteGetOneResponse(vote);
             responses.add(response);
         }
 
@@ -72,5 +61,13 @@ public class VoteService {
 
         System.out.println("vote id: "+vote.getId());
        return new VoteCreateResponse(vote.getId());
+    }
+
+    public VoteGetOneResponse getVote(long voteId) {
+        Vote vote = voteRepository.findById(voteId).orElseThrow(
+                ()-> new IllegalStateException("vote not found")
+        );
+
+        return new VoteGetOneResponse(vote);
     }
 }

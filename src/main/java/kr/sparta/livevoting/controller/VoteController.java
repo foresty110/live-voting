@@ -38,4 +38,10 @@ public class VoteController {
         return ResponseEntity.status(HttpStatus.CREATED) // 201 Created
                             .body(response);
     }
+
+    @GetMapping("/{voteId}")
+    public ResponseEntity<VoteGetOneResponse> getVote(@PathVariable("voteId") long voteId){
+        VoteGetOneResponse response = voteService.getVote(voteId);
+        return ResponseEntity.ok(response);
+    }
 }
