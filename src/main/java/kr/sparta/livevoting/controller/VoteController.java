@@ -1,0 +1,33 @@
+package kr.sparta.livevoting.controller;
+
+import kr.sparta.livevoting.dto.VoteGetOneResponse;
+import kr.sparta.livevoting.service.VoteService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@RestController
+// RESTful 웹 서비스를 정의하는 데 사용되는 특수 클래스로 @Controller에 @ResponseBody가 결합된 형태
+@RequestMapping("api/votes")
+// 클라이언트의 요청(URL + HTTP METHOD)을 특정 컨트롤러 메서드와 연결(매핑)해주는 역할
+// - 어떤 주소로 요청이 오면 이 메서드가 실행될지 지정
+@RequiredArgsConstructor
+// 필수 인자(=final, @NonNull로 표시된 필드)만 받는 생성자를 자동으로 만들어주는 어노테이션
+// 스프링이 이 생성자를 보고 의존성 주입을 자동으로 해줌
+public class VoteController {
+
+    private final VoteService voteService;
+
+    @GetMapping
+    // GET 요청만 받도록 세팅된 어노테이션
+    public ResponseEntity<List<VoteGetOneResponse>> getAllVotes() {
+        List<VoteGetOneResponse> response = voteService.getAllVotes();
+        return ResponseEntity.ok(response);
+    }
+
+}
