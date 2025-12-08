@@ -117,4 +117,20 @@ public class VoteService {
 
         return VoteRecordGetOneResponse.from(voteRecord);
     }
+
+    public VoteCloseResponse patchVoteStatus(Long voteId, VoteCloseRequest request) {
+
+       boolean existUser = userRepository.existsByLoginId(request.getAuthorId());
+       if(!existUser){
+           throw new IllegalStateException("user not found");
+       }
+       User user = userRepository.findByLoginId(request.getAuthorId());
+       Vote vote = voteRepository.findByIdAndUserId(voteId,user.getId()).orElseThrow(
+               ()-> new IllegalStateException("vote not found")
+       );
+
+       vote.setStatus("CLOSED");
+       voteRepository.save(vote);
+       return VoteCloseResponse.from(vote);
+    }
 }

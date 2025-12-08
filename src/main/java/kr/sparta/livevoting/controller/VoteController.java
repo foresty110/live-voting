@@ -63,4 +63,11 @@ public class VoteController {
         return ResponseEntity.ok(response);
     }
 
+    @PatchMapping("{voteId}/close")
+    public ResponseEntity<VoteCloseResponse> patchVoteStatus(@PathVariable Long voteId,
+                                             @RequestBody VoteCloseRequest request){
+        VoteCloseResponse response = voteService.patchVoteStatus(voteId,request);
+        return ResponseEntity.ok(response);
+    }
+
 }

@@ -51,4 +51,8 @@ public class Vote {
         this.title = title;
         this.user = user;
     }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }
