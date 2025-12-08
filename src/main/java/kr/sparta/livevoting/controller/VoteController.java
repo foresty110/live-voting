@@ -3,6 +3,7 @@ package kr.sparta.livevoting.controller;
 import kr.sparta.livevoting.dto.VoteCreateRequest;
 import kr.sparta.livevoting.dto.VoteCreateResponse;
 import kr.sparta.livevoting.dto.VoteGetOneResponse;
+import kr.sparta.livevoting.dto.VoteRecordGetOneResponse;
 import kr.sparta.livevoting.service.VoteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -40,8 +41,35 @@ public class VoteController {
     }
 
     @GetMapping("/{voteId}")
-    public ResponseEntity<VoteGetOneResponse> getVote(@PathVariable("voteId") long voteId){
+    public ResponseEntity<VoteGetOneResponse> getVote(@PathVariable long voteId){
         VoteGetOneResponse response = voteService.getVote(voteId);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/{voteId}/vote-record")
+    public ResponseEntity<VoteRecordGetOneResponse> getVoteRecord (@PathVariable Long voteId, @RequestParam Long voterId){
+        System.out.println("get vote record id: "+ voterId);
+        VoteRecordGetOneResponse response = voteService.getVoteRecord(voteId, voterId);
+        if(response == null){
+            System.out.println("get vote record response is null");
+            //return null;
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(response);
+    }
+/*
+    @GetMapping("/{voteId}/vote-record")
+    public ResponseEntity<List<VoteRecordGetOneResponse>> getVoteRecord (@PathVariable Long voteId, @RequestParam Long voterId){
+        System.out.println("get vote record id: "+ voterId);
+        List<VoteRecordGetOneResponse> response = voteService.getVoteRecord(voteId, voterId);
+        if(response == null){
+            System.out.println("get vote record response is null");
+            //return null;
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(response);
+    }
+    */
 }

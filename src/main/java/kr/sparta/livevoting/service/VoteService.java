@@ -1,14 +1,13 @@
 package kr.sparta.livevoting.service;
 
-import kr.sparta.livevoting.dto.CandidateGetOneResponse;
-import kr.sparta.livevoting.dto.VoteCreateRequest;
-import kr.sparta.livevoting.dto.VoteCreateResponse;
-import kr.sparta.livevoting.dto.VoteGetOneResponse;
+import kr.sparta.livevoting.dto.*;
 import kr.sparta.livevoting.entity.Candidate;
 import kr.sparta.livevoting.entity.User;
 import kr.sparta.livevoting.entity.Vote;
+import kr.sparta.livevoting.entity.VoteRecord;
 import kr.sparta.livevoting.repository.CandidateRepository;
 import kr.sparta.livevoting.repository.UserRepository;
+import kr.sparta.livevoting.repository.VoteRecordRepository;
 import kr.sparta.livevoting.repository.VoteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ResourceLoader;
@@ -24,6 +23,7 @@ public class VoteService {
 
     private final UserRepository userRepository;
     private final VoteRepository voteRepository;
+    private final VoteRecordRepository voteRecordRepository;
     private final CandidateRepository candidateRepository;
 
     public List<VoteGetOneResponse> getAllVotes() {
@@ -69,5 +69,21 @@ public class VoteService {
         );
 
         return new VoteGetOneResponse(vote);
+    }
+
+    public List<VoteRecordGetOneResponse> getVoteRecordList(Long voteId, Long voterId) {
+
+        List<VoteRecord> voteRecords = voteRecordRepository.findAllByVoteIdAndUserId(voteId,voterId);
+
+        return voteRecords.stream()
+                .map(VoteRecordGetOneResponse::from)
+                .toList();
+    }
+
+    public VoteRecordGetOneResponse getVoteRecord(Long voteId, Long voterId) {
+
+        VoteRecord voteRecords = voteRecordRepository.findByVoteIdAndUserId(voteId,voterId);
+
+        return VoteRecordGetOneResponse.from(voteRecords);
     }
 }
