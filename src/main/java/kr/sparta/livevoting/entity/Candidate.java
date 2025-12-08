@@ -31,4 +31,8 @@ public class Candidate {
         this.name = name;
         this.vote = vote;
     }
+
+    public void updateCount(int value){
+        count = count + value;
+    }
 }

@@ -57,9 +57,8 @@ public class VoteService {
         for(String candidateName : request.getCandidates()) {
             Candidate candidate = new Candidate(candidateName,vote);
             candidateRepository.save(candidate);
+            vote.getCandidates().add(candidate);
         }
-
-        System.out.println("vote id: "+vote.getId());
        return new VoteCreateResponse(vote.getId());
     }
 
@@ -71,19 +70,51 @@ public class VoteService {
         return new VoteGetOneResponse(vote);
     }
 
-    public List<VoteRecordGetOneResponse> getVoteRecordList(Long voteId, Long voterId) {
-
-        List<VoteRecord> voteRecords = voteRecordRepository.findAllByVoteIdAndUserId(voteId,voterId);
-
-        return voteRecords.stream()
-                .map(VoteRecordGetOneResponse::from)
-                .toList();
-    }
-
     public VoteRecordGetOneResponse getVoteRecord(Long voteId, Long voterId) {
 
         VoteRecord voteRecords = voteRecordRepository.findByVoteIdAndUserId(voteId,voterId);
-
+        if(voteRecords == null)
+        {
+            return null;
+        }
         return VoteRecordGetOneResponse.from(voteRecords);
+    }
+
+    public VoteRecordGetOneResponse createVoteRecord(Long voteId, VoteRecordeCreateResponse request) {
+
+        User user = userRepository.findById(Long.parseLong(request.getVoterId())).orElseThrow(
+                ()-> new IllegalStateException("user not found")
+        );
+        Candidate candidate = candidateRepository.findById(request.getCandidateId()).orElseThrow(
+                ()-> new IllegalStateException("candidate not found")
+        );
+        Vote vote = voteRepository.findById(voteId).orElseThrow(
+                ()-> new IllegalStateException("vote not found")
+        );
+
+        if(vote.getStatus().equals("CLOSED")){
+            throw new IllegalStateException("vote status is CLOSED");
+        }
+
+        VoteRecord voteRecord;
+        //이미 투표 기록이 있다면
+        boolean hasRecord = voteRecordRepository.existsByUserIdAndVoteId(user.getId(),vote.getId());
+        if(hasRecord){
+            voteRecord = voteRecordRepository.findByVoteIdAndUserId(voteId,user.getId());
+            //이전 후보자 투표수 변경
+            voteRecord.getCandidate().updateCount(-1);
+            //새로운 후보자 투표수 변경
+            candidate.updateCount(+1);
+
+            voteRecord.update(candidate);
+        }else{
+            // 투표 기록 생성
+            voteRecord = new VoteRecord(candidate,user,vote);
+            // 후보자 득표 수 업데이트
+            candidate.updateCount(1);
+        }
+        voteRecordRepository.save(voteRecord);
+
+        return VoteRecordGetOneResponse.from(voteRecord);
     }
 }

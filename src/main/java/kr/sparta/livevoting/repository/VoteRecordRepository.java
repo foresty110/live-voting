@@ -12,4 +12,6 @@ public interface VoteRecordRepository extends JpaRepository<VoteRecord, Long> {
     List<VoteRecord> findAllByVoteIdAndUserId(Long voteId, Long voterId);
 
     VoteRecord findByVoteIdAndUserId(Long voteId, Long voterId);
+
+    boolean existsByUserIdAndVoteId(Long id, Long id1);
 }

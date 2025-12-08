@@ -43,4 +43,14 @@ public class VoteRecord {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vote_id")
     private Vote vote;
+
+    public VoteRecord(Candidate candidate, User user, Vote vote) {
+        this.candidate = candidate;
+        this.user = user;
+        this.vote = vote;
+    }
+
+    public void update(Candidate candidate) {
+        this.candidate = candidate;
+    }
 }
